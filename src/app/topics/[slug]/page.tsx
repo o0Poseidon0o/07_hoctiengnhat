@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Gamepad2, Layers } from 'lucide-react';
 import { getTopicBundle } from '@/data';
+import { getTopicScene } from '@/data/topic-scenes';
 import { SpeakButton } from '@/components/SpeakButton';
 import { RubyText } from '@/components/RubyText';
+import { TopicSceneDictionary } from '@/components/TopicSceneDictionary';
 
 export default async function TopicDetailPage({
   params,
@@ -19,6 +21,7 @@ export default async function TopicDetailPage({
 
   const levelLabel = bundle.level.toUpperCase();
   const firstLesson = bundle.topic.lessonIds[0] ?? '1A';
+  const scene = getTopicScene(bundle.topic.slug);
 
   return (
     <div className="space-y-8 py-2">
@@ -64,6 +67,9 @@ export default async function TopicDetailPage({
           ))}
         </div>
       </header>
+
+      {/* Interactive Picture Dictionary Scene */}
+      {scene && <TopicSceneDictionary scene={scene} />}
 
       {/* Vocab Section */}
       <section className="space-y-3">

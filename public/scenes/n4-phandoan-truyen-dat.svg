@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576">
+  <rect width="1024" height="576" fill="#fdf6ec"/>
+  <line x1="341" y1="0" x2="341" y2="576" stroke="#d9c6b0" stroke-width="4"/>
+  <line x1="682" y1="0" x2="682" y2="576" stroke="#d9c6b0" stroke-width="4"/>
+
+  <!-- Left: Weather Forecast TV (天気予報 / 台風) -->
+  <rect x="0" y="420" width="341" height="156" fill="#ead6bc"/>
+  <g transform="translate(36, 90)" stroke="#3b2b22" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="0" y="0" width="268" height="196" rx="16" fill="#2b2d42"/>
+    <rect x="14" y="14" width="240" height="154" rx="8" fill="#dbeeff"/>
+    <!-- Sun & Rain Cloud icons inside TV -->
+    <circle cx="72" cy="64" r="24" fill="#ffb703"/>
+    <path d="M128,96 C128,76 146,64 166,68 C176,52 204,56 208,76 C222,78 228,92 220,104 C216,110 132,110 128,96 Z" fill="#8d99ae"/>
+    <g stroke="#219ebc" stroke-width="3.5" stroke-linecap="round">
+      <line x1="146" y1="118" x2="140" y2="138"/>
+      <line x1="172" y1="118" x2="166" y2="138"/>
+      <line x1="198" y1="118" x2="192" y2="138"/>
+    </g>
+    <!-- TV Stand -->
+    <rect x="108" y="196" width="52" height="24" fill="#4a4e69"/>
+    <rect x="64" y="220" width="140" height="16" rx="6" fill="#4a4e69"/>
+    <rect x="-10" y="236" width="288" height="94" rx="10" fill="#c99768"/>
+  </g>
+
+  <!-- Center: Rainy Street Intersection & Accident (交差点 / 事故 / 雨) -->
+  <rect x="341" y="0" width="341" height="330" fill="#cfdce6"/>
+  <rect x="341" y="330" width="341" height="246" fill="#8d99ae"/>
+  <!-- Crosswalk stripes -->
+  <g fill="#ffffff">
+    <rect x="366" y="455" width="44" height="16" rx="3"/>
+    <rect x="434" y="455" width="44" height="16" rx="3"/>
+    <rect x="502" y="455" width="44" height="16" rx="3"/>
+    <rect x="570" y="455" width="44" height="16" rx="3"/>
+  </g>
+  <!-- Clouds + rain -->
+  <path d="M390,90 C390,64 416,52 438,60 C454,38 492,44 498,68 C518,70 524,90 512,104 L396,104 Z" fill="#7c8a99" stroke="#3b2b22" stroke-width="3"/>
+  <path d="M532,102 C532,82 552,72 570,78 C584,60 618,64 624,84 C640,86 644,104 634,114 L538,114 Z" fill="#7c8a99" stroke="#3b2b22" stroke-width="3"/>
+  <!-- Car & fallen tree -->
+  <g transform="translate(382, 290)" stroke="#3b2b22" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M18,54 L36,16 L124,16 L146,54 Z" fill="#c83e2b"/>
+    <rect x="6" y="50" width="154" height="44" rx="12" fill="#c83e2b"/>
+    <rect x="44" y="24" width="76" height="24" rx="4" fill="#d8eefc"/>
+    <circle cx="38" cy="96" r="18" fill="#2b2d42"/>
+    <circle cx="128" cy="96" r="18" fill="#2b2d42"/>
+  </g>
+  <!-- Umbrella -->
+  <g transform="translate(566, 260)" stroke="#3b2b22" stroke-width="3.5" stroke-linecap="round">
+    <path d="M0,48 C8,-8 82,-8 90,48 Z" fill="#e9c46a"/>
+    <path d="M45,48 L45,112 C45,124 30,124 30,114" fill="none"/>
+  </g>
+
+  <!-- Right: Popular Restaurant with waiting line (人気 / レストラン / 並ぶ) -->
+  <rect x="682" y="420" width="342" height="156" fill="#e6d7c3"/>
+  <g transform="translate(716, 110)" stroke="#3b2b22" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="0" y="54" width="274" height="256" rx="10" fill="#fff7ec"/>
+    <!-- Striped awning -->
+    <path d="M-12,54 L286,54 L274,108 L0,108 Z" fill="#c83e2b"/>
+    <rect x="34" y="54" width="34" height="54" fill="#faf8f5"/>
+    <rect x="102" y="54" width="34" height="54" fill="#faf8f5"/>
+    <rect x="170" y="54" width="34" height="54" fill="#faf8f5"/>
+    <rect x="238" y="54" width="34" height="54" fill="#faf8f5"/>
+    <!-- Door & Window -->
+    <rect x="28" y="156" width="84" height="154" rx="6" fill="#d4a373"/>
+    <rect x="136" y="156" width="112" height="96" rx="8" fill="#fef3c7"/>
+    <!-- Steaming bowl icon in window -->
+    <path d="M162,216 C162,238 222,238 222,216 Z" fill="#2d6a4f"/>
+  </g>
+  <!-- Queue of 3 simple people -->
+  <g transform="translate(730, 355)" stroke="#3b2b22" stroke-width="3">
+    <circle cx="24" cy="24" r="16" fill="#ffd6a5"/><rect x="8" y="44" width="32" height="56" rx="12" fill="#457b9d"/>
+    <circle cx="84" cy="24" r="16" fill="#ffd6a5"/><rect x="68" y="44" width="32" height="56" rx="12" fill="#e76f51"/>
+    <circle cx="144" cy="24" r="16" fill="#ffd6a5"/><rect x="128" y="44" width="32" height="56" rx="12" fill="#2a9d8f"/>
+  </g>
+</svg>

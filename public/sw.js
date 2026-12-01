@@ -60,15 +60,16 @@ function isStaticAsset(pathname) {
   return (
     pathname.startsWith('/_next/static/') ||
     pathname.startsWith('/icons/') ||
+    pathname.startsWith('/scenes/') ||
     pathname === '/manifest.webmanifest' ||
     /\.(?:png|jpg|jpeg|svg|webp|ico|woff2?|css|js)$/i.test(pathname)
   );
 }
 
-/** Extract /_next/static/* asset URLs referenced in an HTML page so offline loads have CSS & JS. */
+/** Extract /_next/static/* and /scenes/* asset URLs referenced in an HTML page so offline loads have CSS, JS & illustrations. */
 function extractStaticAssetsFromHtml(html) {
   const matches = new Set();
-  const re = /(?:href|src)=["'](\/_next\/static\/[^"']+)["']/g;
+  const re = /(?:href|src)=["'](\/(?:_next\/static|scenes)\/[^"']+)["']/g;
   let m;
   while ((m = re.exec(html)) !== null) {
     matches.add(m[1]);
