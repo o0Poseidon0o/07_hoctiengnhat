@@ -192,12 +192,16 @@ export function TopicSceneDictionary({ scene }: { scene: TopicScene }) {
                       : 'border-white bg-stone-900/85 text-white hover:scale-110 hover:bg-[#c83e2b]'
                   }`}
                 >
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/20 text-[10px] font-extrabold">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white/25 text-[10px] font-extrabold">
                     {spot.id}
                   </span>
                   {!quizMode && showLabelsOnImage && (
-                    <span className="font-jp hidden text-xs font-bold whitespace-nowrap sm:inline">
-                      {spot.word}
+                    <span className="font-jp text-[11px] font-bold leading-snug whitespace-nowrap sm:text-xs">
+                      <RubyText
+                        segments={buildWordRuby(spot.word, spot.reading)}
+                        showFurigana={showFurigana}
+                        rtClassName="text-amber-200 font-bold"
+                      />
                     </span>
                   )}
                 </span>
@@ -298,7 +302,13 @@ export function TopicSceneDictionary({ scene }: { scene: TopicScene }) {
                     >
                       {spot.id}
                     </span>
-                    <span className="font-jp font-bold">{spot.word}</span>
+                    <span className="font-jp font-bold leading-loose">
+                      <RubyText
+                        segments={buildWordRuby(spot.word, spot.reading)}
+                        showFurigana={showFurigana}
+                        rtClassName={selected ? 'text-rose-100' : 'text-stone-500'}
+                      />
+                    </span>
                     {!quizMode && (
                       <span className={selected ? 'text-rose-100' : 'text-stone-500'}>
                         · {spot.meaning}

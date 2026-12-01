@@ -4,6 +4,7 @@ import { ArrowLeft, Gamepad2, Layers } from 'lucide-react';
 import { getTopicBundle } from '@/data';
 import { getTopicScene } from '@/data/topic-scenes';
 import { SpeakButton } from '@/components/SpeakButton';
+import { KanjiVisual } from '@/components/KanjiVisual';
 import { RubyText } from '@/components/RubyText';
 import { TopicSceneDictionary } from '@/components/TopicSceneDictionary';
 
@@ -139,6 +140,11 @@ export default async function TopicDetailPage({
                     {k.kun.length > 0 && <p>Âm Kun: {k.kun.join('、')}</p>}
                   </div>
                 )}
+                <KanjiVisual
+                  char={k.char}
+                  hanViet={k.hanViet}
+                  firstMeaning={k.examples[0]?.meaning}
+                />
               </div>
             ))}
           </div>

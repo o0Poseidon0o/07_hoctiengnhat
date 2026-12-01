@@ -7,6 +7,7 @@ import type { Grammar, Kanji, SentenceChallenge, Vocab } from '@/data/types';
 import { splitVocabChunks } from '@/lib/vocab-chunks';
 import { buildWordRuby } from '@/lib/ruby';
 import { GrammarHighlight } from './GrammarHighlight';
+import { KanjiVisual } from './KanjiVisual';
 import { RubyText } from './RubyText';
 import { SentenceBuilderGame } from './SentenceBuilderGame';
 import { SpeakButton } from './SpeakButton';
@@ -210,6 +211,12 @@ export function LessonTabs({
                   </div>
                   <SpeakButton text={k.examples[0]?.reading || k.char} />
                 </div>
+
+                <KanjiVisual
+                  char={k.char}
+                  hanViet={k.hanViet}
+                  firstMeaning={k.examples[0]?.meaning}
+                />
 
                 <div className="mt-4 space-y-2.5 border-t border-stone-100 pt-3">
                   {k.examples.map((ex, i) => (
