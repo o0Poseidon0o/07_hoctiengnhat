@@ -157,14 +157,14 @@ export default async function HomePage({
               <div className="rounded-xl bg-sky-50 p-3">
                 <p className="text-xs font-medium text-sky-700">Câu đã ghép</p>
                 <p className="mt-1 text-xl font-bold text-sky-900">
-                  {progress.stats.completedSentenceIds.length}
+                  {(progress.stats.completedSentenceIds ?? []).length}
                 </p>
               </div>
             </div>
           </div>
           <p className="mt-4 text-xs text-stone-500">
-            {progress.stats.weakVocabIds.length > 0
-              ? `Đang ưu tiên ${progress.stats.weakVocabIds.length} từ cần ôn kỹ trong Flashcard.`
+            {(progress.stats.weakVocabIds ?? []).length > 0
+              ? `Đang ưu tiên ${(progress.stats.weakVocabIds ?? []).length} từ cần ôn kỹ trong Flashcard.`
               : 'Chưa có từ yếu nào. Hãy thử ghép câu hoặc ôn Flashcard để lưu tiến độ.'}
           </p>
         </div>

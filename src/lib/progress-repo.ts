@@ -51,28 +51,46 @@ export async function getLearnerProgress(learnerId: string | null): Promise<Lear
     };
   }
 
-  await ensureIndexes();
-  const db = await getDb();
-  const [cards, statsDoc] = await Promise.all([
-    db
-      .collection<StoredCardState & { learnerId: string }>('flashcard_states')
-      .find({ learnerId }, { projection: { _id: 0, learnerId: 0 } })
-      .toArray(),
-    db
-      .collection<LearnerStats & { learnerId: string }>('learner_stats')
-      .findOne({ learnerId }, { projection: { _id: 0, learnerId: 0 } }),
-  ]);
+  try {
+    await ensureIndexes();
+    const db = await getDb();
+    const [cards, statsDoc] = await Promise.all([
+      db
+        .collection<StoredCardState & { learnerId: string }>('flashcard_states')
+        .find({ learnerId }, { projection: { _id: 0, learnerId: 0 } })
+        .toArray(),
+      db
+        .collection<LearnerStats & { learnerId: string }>('learner_stats')
+        .findOne({ learnerId }, { projection: { _id: 0, learnerId: 0 } }),
+    ]);
 
-  const flashcards: Record<string, StoredCardState> = {};
-  for (const c of cards) {
-    flashcards[c.vocabId] = c;
+    const flashcards: Record<string, StoredCardState> = {};
+    for (const c of cards) {
+      flashcards[c.vocabId] = c;
+    }
+
+    const stats: LearnerStats = {
+      ...DEFAULT_STATS,
+      ...(statsDoc ?? {}),
+      completedSentenceIds: Array.isArray(statsDoc?.completedSentenceIds)
+        ? statsDoc.completedSentenceIds
+        : [],
+      weakVocabIds: Array.isArray(statsDoc?.weakVocabIds) ? statsDoc.weakVocabIds : [],
+    };
+
+    return {
+      flashcards,
+      stats,
+      dbConnected: true,
+    };
+  } catch (err) {
+    console.error('[getLearnerProgress] Falling back to default progress:', err);
+    return {
+      flashcards: {},
+      stats: { ...DEFAULT_STATS },
+      dbConnected: false,
+    };
   }
-
-  return {
-    flashcards,
-    stats: statsDoc ?? { ...DEFAULT_STATS },
-    dbConnected: true,
-  };
 }
 
 export async function saveFlashcardReview(
@@ -91,25 +109,29 @@ export async function saveFlashcardReview(
     { upsert: true },
   );
 
-  const updateOps: Record<string, unknown> = {
-    $inc: { xp: xpGain, totalReviews: 1 },
-    $set: { updatedAt: now },
-    $setOnInsert: {
-      learnerId,
-      streak: 0,
-      bestStreak: 0,
-      totalGameSolved: 0,
-      completedSentenceIds: [],
+  await db.collection('learner_stats').updateOne(
+    { learnerId },
+    {
+      $inc: { xp: xpGain, totalReviews: 1 },
+      $set: { updatedAt: now },
+      $setOnInsert: {
+        learnerId,
+        streak: 0,
+        bestStreak: 0,
+        totalGameSolved: 0,
+        completedSentenceIds: [],
+        weakVocabIds: [],
+      },
     },
-  };
+    { upsert: true },
+  );
 
-  if (isRemembered) {
-    updateOps.$pull = { weakVocabIds: card.vocabId };
-  } else {
-    updateOps.$addToSet = { weakVocabIds: card.vocabId };
-  }
-
-  await db.collection('learner_stats').updateOne({ learnerId }, updateOps, { upsert: true });
+  await db.collection('learner_stats').updateOne(
+    { learnerId },
+    isRemembered
+      ? { $pull: { weakVocabIds: card.vocabId } as never }
+      : { $addToSet: { weakVocabIds: card.vocabId } },
+  );
 }
 
 export async function saveSentenceAttempt(params: {

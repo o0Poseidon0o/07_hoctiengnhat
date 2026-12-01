@@ -20,10 +20,13 @@ export function getMongoClient(): Promise<MongoClient> {
   if (!globalThis.__mongoClientPromise) {
     const client = new MongoClient(uri, {
       maxPoolSize: 10,
-      serverSelectionTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 8000,
     });
     attachDatabasePool(client);
-    globalThis.__mongoClientPromise = client.connect();
+    globalThis.__mongoClientPromise = client.connect().catch((err) => {
+      globalThis.__mongoClientPromise = undefined;
+      throw err;
+    });
   }
 
   return globalThis.__mongoClientPromise;
