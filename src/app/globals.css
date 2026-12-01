@@ -9,10 +9,18 @@
     background-color: #faf8f5;
     color: #1c1b18;
     font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: none;
   }
 }
 
 .font-jp {
   font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
 }
-

@@ -20,7 +20,8 @@ export async function POST(req: Request) {
     const { challengeId, correct, usedHint } = parsed.data;
     const { learnerId, isNew } = await getOrCreateLearnerId();
 
-    const data = getLevelContent('n5');
+    const level = challengeId.startsWith('n4-') ? 'n4' : 'n5';
+    const data = getLevelContent(level);
     const challenge = data.sentences.find((s) => s.id === challengeId);
     const relatedVocabIds = challenge
       ? data.vocab

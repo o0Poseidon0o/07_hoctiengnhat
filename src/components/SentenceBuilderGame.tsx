@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Flame, HelpCircle, RotateCcw, Sparkles, Trophy, XCircle } from 'lucide-react';
 import type { SentenceChallenge } from '@/data/types';
+import {
+  fetchProgressWithOfflineFallback,
+  submitGameAttempt,
+} from '@/lib/offline-sync';
 import { SpeakButton, speakJapanese } from './SpeakButton';
 
 interface Tile {
@@ -52,8 +56,7 @@ export function SentenceBuilderGame({
   const [completedIds, setCompletedIds] = useState<string[]>([]);
 
   useEffect(() => {
-    fetch('/api/progress')
-      .then((r) => (r.ok ? r.json() : null))
+    fetchProgressWithOfflineFallback()
       .then((data) => {
         if (!data?.stats) return;
         setXp(data.stats.xp ?? 0);
@@ -116,21 +119,14 @@ export function SentenceBuilderGame({
     }
 
     try {
-      const res = await fetch('/api/game/attempt', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          challengeId: current.id,
-          correct: isCorrect,
-          usedHint: showHint,
-        }),
+      const result = await submitGameAttempt(current.id, isCorrect, showHint, {
+        xp,
+        streak,
+        completedSentenceIds: completedIds,
       });
-      if (res.ok) {
-        const data = await res.json();
-        setXp(data.stats.xp);
-        setStreak(data.stats.streak);
-        setCompletedIds(data.stats.completedSentenceIds ?? []);
-      }
+      setXp(result.stats.xp);
+      setStreak(result.stats.streak);
+      setCompletedIds(result.stats.completedSentenceIds ?? []);
     } catch {
       // keep playing locally if offline
     }

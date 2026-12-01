@@ -8,10 +8,10 @@ import {
   Tag,
   Trophy,
   ArrowRight,
-  Lock,
 } from 'lucide-react';
-import { LEVELS, getLevelContent, getTopicsForLevel } from '@/data';
+import { LEVELS, getLevelContent, getTopicsForLevel, n4Topics, n5Topics } from '@/data';
 import type { LevelId } from '@/data/types';
+import { OfflineDownloadManager } from '@/components/OfflineDownloadManager';
 import { readLearnerId } from '@/lib/learner';
 import { getLearnerProgress } from '@/lib/progress-repo';
 
@@ -39,6 +39,10 @@ export default async function HomePage({
     (card) => new Date(card.due).getTime() <= Date.now(),
   ).length;
   const reviewedCount = Object.keys(progress.flashcards ?? {}).length;
+
+  const n5LessonIds = getLevelContent('n5').lessons.map((l) => l.id);
+  const n4LessonIds = getLevelContent('n4').lessons.map((l) => l.id);
+  const allTopicSlugs = [...n5Topics, ...n4Topics].map((t) => t.slug);
 
   const unitGroups = Array.from(
     content.lessons.reduce((map, lesson) => {
@@ -165,6 +169,13 @@ export default async function HomePage({
           </p>
         </div>
       </section>
+
+      {/* PWA Offline Download Manager */}
+      <OfflineDownloadManager
+        n5LessonIds={n5LessonIds}
+        n4LessonIds={n4LessonIds}
+        topicSlugs={allTopicSlugs}
+      />
 
       {/* Level Selector (N5 & N4) */}
       <section className="space-y-3">

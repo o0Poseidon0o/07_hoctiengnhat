@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Eye, EyeOff, Flame, RotateCcw, Sparkles } from 'lucide-react';
 import type { Kanji, Lesson, Vocab } from '@/data/types';
 import { previewIntervals, type ReviewRating, type StoredCardState } from '@/lib/srs';
+import {
+  fetchProgressWithOfflineFallback,
+  submitFlashcardReview,
+} from '@/lib/offline-sync';
 import { splitVocabChunks } from '@/lib/vocab-chunks';
 import { SpeakButton, speakJapanese } from './SpeakButton';
 
@@ -52,8 +56,7 @@ export function FlashcardDeck({
 
   useEffect(() => {
     let active = true;
-    fetch('/api/progress')
-      .then((r) => (r.ok ? r.json() : null))
+    fetchProgressWithOfflineFallback()
       .then((data) => {
         if (!active || !data) return;
         setCardStates(data.flashcards ?? {});
@@ -126,20 +129,13 @@ export function FlashcardDeck({
       if (!current || saving) return;
       setSaving(true);
       try {
-        const res = await fetch('/api/flashcards/review', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ vocabId: current.id, rating }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          setCardStates((prev) => ({ ...prev, [current.id]: data.card }));
-          setXp((prev) => prev + (data.xpGain ?? 0));
-          if (rating === 'again') {
-            setWeakIds((prev) => (prev.includes(current.id) ? prev : [...prev, current.id]));
-          } else {
-            setWeakIds((prev) => prev.filter((id) => id !== current.id));
-          }
+        const result = await submitFlashcardReview(current.id, rating, cardStates[current.id]);
+        setCardStates((prev) => ({ ...prev, [current.id]: result.card }));
+        setXp((prev) => prev + result.xpGain);
+        if (rating === 'again') {
+          setWeakIds((prev) => (prev.includes(current.id) ? prev : [...prev, current.id]));
+        } else {
+          setWeakIds((prev) => prev.filter((id) => id !== current.id));
         }
       } finally {
         setSaving(false);
@@ -148,7 +144,7 @@ export function FlashcardDeck({
         setIndex((i) => (deck.length <= 1 ? 0 : (i + 1) % deck.length));
       }
     },
-    [current, saving, deck.length],
+    [current, saving, deck.length, cardStates],
   );
 
   useEffect(() => {
