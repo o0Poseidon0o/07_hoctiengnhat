@@ -1,6 +1,26 @@
 import type { RubySegment } from '@/data/types';
 import { N5_FURIGANA_ENTRIES } from './n5-furigana-dict';
 
+const EXTRA_FURIGANA_ENTRIES: [string, string][] = [
+  ['引っ越し', 'ひっこし'],
+  ['降り出し', 'ふりだし'],
+  ['会います', 'あいます'],
+  ['先々週', 'せんせんしゅう'],
+  ['先々月', 'せんせんげつ'],
+  ['再来月', 'さらいげつ'],
+  ['暖かく', 'あたたかく'],
+  ['20歳', 'はたち'],
+  ['大阪', 'おおさか'],
+  ['卒業', 'そつぎょう'],
+  ['合格', 'ごうかく'],
+  ['問題', 'もんだい'],
+  ['鉛筆', 'えんぴつ'],
+  ['暗く', 'くらく'],
+  ['会い', 'あい'],
+];
+
+const FURIGANA_ENTRIES: [string, string][] = [...EXTRA_FURIGANA_ENTRIES, ...N5_FURIGANA_ENTRIES];
+
 const KANA_RE = /^[\u3040-\u309f\u30a0-\u30ffー]$/;
 const HAS_KANJI_RE = /[\u4e00-\u9faf々ヶ]/;
 
@@ -72,7 +92,7 @@ export function segmentJapaneseFurigana(text: string): RubySegment[] {
   while (i < text.length) {
     let matched = false;
     if (HAS_KANJI_RE.test(text.charAt(i)) || /\d/.test(text.charAt(i))) {
-      for (const [word, reading] of N5_FURIGANA_ENTRIES) {
+      for (const [word, reading] of FURIGANA_ENTRIES) {
         if (text.startsWith(word, i)) {
           flushPlain();
           for (const seg of buildWordRuby(word, reading)) raw.push(seg);

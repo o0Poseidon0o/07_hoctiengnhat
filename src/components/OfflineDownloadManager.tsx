@@ -78,6 +78,7 @@ export function OfflineDownloadManager({
       '/?level=n4',
       '/topics',
       '/topics?level=n4',
+      '/visuals',
       '/grammar',
       '/grammar?level=n4',
       '/counters',

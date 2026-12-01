@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {
   BookOpen,
+  Clapperboard,
   Flame,
   Gamepad2,
   Layers,
@@ -123,6 +124,13 @@ export default async function HomePage({
             >
               <Tag className="h-4 w-4 text-emerald-600" />
               Học theo Chủ đề ({topics.length})
+            </Link>
+            <Link
+              href="/visuals"
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-2.5 text-sm font-semibold text-indigo-900 transition hover:bg-indigo-100/80"
+            >
+              <Clapperboard className="h-4 w-4 text-indigo-600" />
+              Tính từ · Trạng từ · Thời gian
             </Link>
           </div>
         </div>

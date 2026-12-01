@@ -24,3 +24,72 @@
 .font-jp {
   font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
 }
+
+@keyframes nj-pulse-big {
+  0%, 100% { transform: scale(0.92); }
+  50% { transform: scale(1.16); }
+}
+@keyframes nj-shrink-small {
+  0%, 100% { transform: scale(1.0); }
+  50% { transform: scale(0.72); }
+}
+@keyframes nj-zip-fast {
+  0% { transform: translateX(-26px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0; }
+}
+@keyframes nj-crawl-slow {
+  0% { transform: translateX(-14px); }
+  50% { transform: translateX(14px); }
+  100% { transform: translateX(-14px); }
+}
+@keyframes nj-heavy-drop {
+  0%, 100% { transform: translateY(-6px); }
+  55%, 85% { transform: translateY(8px); }
+}
+@keyframes nj-feather-float {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  50% { transform: translate(6px, -10px) rotate(10deg); }
+}
+@keyframes nj-heat-rise {
+  0% { transform: translateY(6px); opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-8px); opacity: 0.1; }
+}
+@keyframes nj-shiver {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+@keyframes nj-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes nj-bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes nj-gradual-bar {
+  0% { transform: scaleY(0.2); }
+  50% { transform: scaleY(0.6); }
+  100% { transform: scaleY(1); }
+}
+@keyframes nj-sudden-spike {
+  0%, 60% { transform: scaleY(0.2); }
+  72%, 95% { transform: scaleY(1); }
+  100% { transform: scaleY(0.2); }
+}
+
+.anim-big { animation: nj-pulse-big 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-small { animation: nj-shrink-small 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-fast { animation: nj-zip-fast 1.05s linear infinite; }
+.anim-slow { animation: nj-crawl-slow 4.2s ease-in-out infinite; }
+.anim-heavy { animation: nj-heavy-drop 2.2s cubic-bezier(0.55, 0, 0.9, 0.35) infinite; }
+.anim-light { animation: nj-feather-float 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-heat { animation: nj-heat-rise 1.6s ease-in-out infinite; }
+.anim-shiver { animation: nj-shiver 0.35s linear infinite; }
+.anim-glow { animation: nj-glow 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-bounce { animation: nj-bounce-soft 1.4s ease-in-out infinite; }
+.anim-gradual { animation: nj-gradual-bar 2.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+.anim-sudden { animation: nj-sudden-spike 2.2s ease-out infinite; transform-box: fill-box; transform-origin: bottom; }
