@@ -46,6 +46,8 @@ const drafts: Draft[] = [
   // ---------- 23A–23C ----------
   { lessonId: '23A', grammarId: 'n4-23A-g01', vi: 'Tôi đã được anh Suzuki dạy tiếng Nhật.', answer: ['私は', '鈴木さんに', '日本語を', '教えて', 'もらいました'], distractors: ['あげました', 'くれました'], hint: '「A は B に V てもらう」= A được B làm cho.' },
   { lessonId: '23B', grammarId: 'n4-23B-g01', vi: 'Bạn có thể cho tôi mượn bút một chút không?', answer: ['ちょっと', 'ペンを', '貸して', 'もらえませんか'], distractors: ['あげませんか', 'くれますか'], hint: '「V てもらえませんか」= bạn có thể làm giúp tôi được không?' },
+  { lessonId: '23C', grammarId: 'n4-23C-g01', vi: 'Tôi đã được thầy giáo khen.', answer: ['私は', '先生に', 'ほめられました'], distractors: ['ほめました', 'ほめさせました'], hint: 'Thể bị động:「N に Vられる」.' },
+  { lessonId: '23C', grammarId: 'n4-23C-g01', vi: 'Sáng nay tôi bị mẹ đánh thức sớm.', answer: ['今朝', '母に', '早く', '起こされました'], distractors: ['起きました', '起こしました'], hint: 'Thể bị động của「起こす」là「起こされる」.' },
 
   // ---------- 24A–24B ----------
   { lessonId: '24A', grammarId: 'n4-24A-g01', vi: 'Sáng nay tôi đã đi làm mà không ăn sáng.', answer: ['今朝', '朝ごはんを', '食べないで', '会社へ', '行きました'], distractors: ['なくて', 'ずに'], hint: '「V ないで」= làm V2 mà không làm V1.' },
@@ -54,6 +56,8 @@ const drafts: Draft[] = [
   // ---------- 25A–25C ----------
   { lessonId: '25A', grammarId: 'n4-25A-g01', vi: 'Tôi đã quyết định năm sau sẽ đi du học Nhật Bản.', answer: ['来年', '日本へ', '留学する', 'ことに', 'しました'], distractors: ['なりました', 'ように'], hint: '「V る + ことにする」= tự mình quyết định.' },
   { lessonId: '25B', grammarId: 'n4-25B-g01', vi: 'Tôi cố gắng mỗi ngày đều học 30 phút tiếng Nhật.', answer: ['毎日', '30分', '日本語を', '勉強する', 'ように', 'しています'], distractors: ['ことに', 'なりました'], hint: '「V る + ようにしている」= duy trì thói quen/cố gắng.' },
+  { lessonId: '25C', grammarId: 'n4-25C-g02', vi: 'Sau khi tốt nghiệp, tôi dự định sẽ về nước.', answer: ['卒業したら', '国へ', '帰る', 'つもりです'], distractors: ['はずです', 'ようです'], hint: '「V る + つもりです」= dự định làm gì.' },
+  { lessonId: '25C', grammarId: 'n4-25C-g01', vi: 'Tuần sau tôi dự định sẽ đi du lịch Hokkaido.', answer: ['来週', '北海道へ', '旅行する', '予定です'], distractors: ['つもり', 'ことに'], hint: '「V る + 予定です」= theo kế hoạch đã định.' },
 
   // ---------- 26A–26B ----------
   { lessonId: '26A', grammarId: 'n4-26A-g01', vi: 'Cuối tuần tôi dự định đi Kyoto cùng gia đình.', answer: ['週末は', '家族と', '京都へ', '行く', 'つもりです'], distractors: ['はずです', 'ようです'], hint: '「V る + つもりです」= dự định làm gì.' },
@@ -62,6 +66,8 @@ const drafts: Draft[] = [
   // ---------- 27A–27C ----------
   { lessonId: '27A', grammarId: 'n4-27A-g01', vi: 'Nếu trời mưa thì buổi dã ngoại sẽ bị hủy.', answer: ['雨が', '降ったら', 'ピクニックは', '中止に', 'なります'], distractors: ['降れば', 'のに'], hint: '「V た + ら」= nếu/khi...' },
   { lessonId: '27B', grammarId: 'n4-27B-g01', vi: 'Tôi lỡ làm rơi mất ví tiền trên tàu rồi.', answer: ['電車で', '財布を', '落として', 'しまいました'], distractors: ['おきました', 'みました'], hint: '「V てしまう」diễn tả sự việc lỡ xảy ra, đáng tiếc.' },
+  { lessonId: '27C', grammarId: 'n4-27C-g01', vi: 'Tôi đã đặt vé trước cho chuyến du lịch rồi.', answer: ['旅行の', 'チケットを', '予約して', 'おきました'], distractors: ['しまいました', 'みました'], hint: '「V ておく」= chuẩn bị sẵn trước.' },
+  { lessonId: '27C', grammarId: 'n4-27C-g02', vi: 'Để tôi ra cửa hàng tiện lợi mua sữa rồi quay lại nhé.', answer: ['コンビニで', '牛乳を', '買って', 'きますね'], distractors: ['いきますね', 'おきますね'], hint: '「V てくる」= đi làm gì rồi quay lại.' },
 
   // ---------- 28A–28B ----------
   { lessonId: '28A', grammarId: 'n4-28A-g01', vi: 'Chiếc đồng hồ này được làm ở Nhật Bản.', answer: ['この', '時計は', '日本で', '作られました'], distractors: ['作りました', '作らせました'], hint: 'Thể bị động (V られる) diễn tả đồ vật được sản xuất ở đâu.' },
@@ -73,6 +79,8 @@ const drafts: Draft[] = [
 
   // ---------- 30A–30C ----------
   { lessonId: '30A', grammarId: 'n4-30A-g01', vi: 'Khi đi ra ngoài, tôi luôn khóa cửa cẩn thận.', answer: ['出かける', 'とき', 'いつも', '鍵を', 'かけます'], distractors: ['出かけた', 'あとで'], hint: '「V る + とき」= trước khi / lúc sắp làm V.' },
+  { lessonId: '30B', grammarId: 'n4-30B-g01', vi: 'Trong suốt lúc ngủ, điều hòa vẫn bật.', answer: ['寝ている', '間', 'エアコンが', 'ついて', 'いました'], distractors: ['間に', 'まで'], hint: '「間」= trong suốt khoảng thời gian đó.' },
+  { lessonId: '30B', grammarId: 'n4-30B-g02', vi: 'Trong lúc mẹ nấu ăn, hãy dọn bàn giúp mẹ nhé.', answer: ['料理している', '間に', 'テーブルを', '片付けて', 'ください'], distractors: ['間', 'までに'], hint: '「間に」= tranh thủ lúc đang làm V1 thì làm xong V2.' },
   { lessonId: '30C', grammarId: 'n4-30C-g01', vi: 'Tôi đã thử mặc chiếc áo sơ mi mới này.', answer: ['この', '新しい', 'シャツを', '着て', 'みました'], distractors: ['おきました', 'しまいました'], hint: '「V てみる」= thử làm gì.' },
 
   // ---------- 31A–31B ----------
@@ -81,6 +89,8 @@ const drafts: Draft[] = [
 
   // ---------- 32A–32C ----------
   { lessonId: '32A', grammarId: 'n4-32A-g01', vi: 'Để mua nhà, tôi đang tiết kiệm tiền.', answer: ['家を', '買う', 'ために', '貯金して', 'います'], distractors: ['ように', 'のに'], hint: '「V る + ために」= để làm gì (mục đích ý chí).' },
+  { lessonId: '32B', grammarId: 'n4-32B-g02', vi: 'Hãy làm đúng theo như sách hướng dẫn.', answer: ['説明書の', 'とおりに', '作って', 'ください'], distractors: ['ために', 'ように'], hint: '「N の + とおりに」= đúng theo như N.' },
+  { lessonId: '32B', grammarId: 'n4-32B-g02', vi: 'Máy tính bảng rất tiện lợi để xem video.', answer: ['タブレットは', '動画を', '見るのに', '便利です'], distractors: ['ために', 'とおりに'], hint: '「V る + のに + 便利 / 役に立つ」= tiện cho việc...' },
   { lessonId: '32C', grammarId: 'n4-32C-g01', vi: 'Tôi nói to để mọi người đều có thể nghe rõ.', answer: ['みんなに', '聞こえる', 'ように', '大きい声で', '話します'], distractors: ['ために', 'つもり'], hint: '「V khả năng + ように」= để có thể...' },
 
   // ---------- 33A–33B ----------
